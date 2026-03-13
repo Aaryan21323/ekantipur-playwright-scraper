@@ -1,0 +1,37 @@
+Prompts
+
+1. Write a Python Playwright script skeleton with two functions: scrape_entertainment(page) and scrape_cartoon(page). Each should navigate to a URL, wait for DOM, and return a list of dicts. No extraction logic yet.
+2. Navigate to /entertainment, wait, scroll, query_selector_all div.category and Extract title from h2 a inside each card,Extract lazy-loaded image URL using data-src from div.category-image img,Extract category from div.category-name and author from div.author-name,Wrap entertainment loop in try/except
+
+from website 
+
+Entertainment
+
+      - Card container:  div.category          
+      - Heading:         h2                     
+      - Image:           div.category-image img
+      - Author:          div.author-name
+
+3. Navigate to /cartoon, wait, scroll, query_selector div.cartoon-wrapper, Extract cartoon image using data-src from div.cartoon-image img,Extract cartoon title from <a> inside div.cartoon-description only, Extract author by subtracting title and div.date text from full description text,Wrap cartoon extraction in try/except  
+
+from website
+
+Cartoon
+
+     - Card container : div.cartoon-wrapper
+     - Image: div.cartoon-image img
+     - Description : div.cartoon-description
+
+4. Write combined output to output.json with ensure_ascii=False
+
+5. the author of the cartoon is 
+
+"author": "अविनफाल्गुन २९, २०८२" why it gives this ?
+
+ author = re.sub(r'^[\s\-–—,]+|[\s\-–—,]+$', '', full_text).strip()
+            if not author:
+                author = None
+fix and explain
+
+6. 
+   
